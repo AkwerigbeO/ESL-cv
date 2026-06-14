@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Oke - CV</title>
+    <!-- Google Fonts for premium typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            /* Palette */
+            --primary: #2563eb;
+            /* Royal Blue */
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --accent: #4f46e5;
+            /* Indigo */
+
+            /* Backgrounds */
+            --bg-page: #f1f5f9;
+            /* Slate 100 */
+            --bg-card: #ffffff;
+            --bg-sidebar: #0f172a;
+            /* Slate 900 */
+
+            /* Text colors */
+            --text-main: #1e293b;
+            /* Slate 800 */
+            --text-muted: #64748b;
+            /* Slate 500 */
+            --text-light: #94a3b8;
+            /* Slate 400 */
+
+            /* Sidebar Text colors */
+            --sb-text-main: #f8fafc;
+            /* Slate 50 */
+            --sb-text-muted: #cbd5e1;
+            /* Slate 300 */
+            --sb-text-light: #94a3b8;
+            /* Slate 400 */
+
+            /* Shadows & Borders */
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background-color: var(--bg-page);
+            padding: 3rem 1.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .cv-wrapper {
+            max-width: 1000px;
+            width: 100%;
+            background: var(--bg-card);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            display: flex;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .cv-wrapper:hover {
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* ==========================================================================
+           LEFT COLUMN - SIDEBAR (Slate 900 Background for high contrast & impact)
+           ========================================================================== */
+        .sidebar {
+            width: 35%;
+            background-color: var(--bg-sidebar);
+            color: var(--sb-text-main);
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .photo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .photo-avatar {
+            width: 200px;
+            height: 200px;
+            background-color: #1e293b;
+            border-radius: 50%;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--sb-text-muted);
+            border: 3px solid var(--primary);
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
+            overflow: hidden;
+        }
+
+        .photo-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .photo-container:hover .photo-avatar {
+            transform: scale(1.05);
+            border-color: #60a5fa;
+            box-shadow: 0 4px 20px rgba(96, 165, 250, 0.4);
+        }
+
+        .sidebar-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #ffffff;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.07em;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .sidebar-section h2 svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            color: var(--primary);
+        }
+
+        .about-text {
+            font-size: 0.925rem;
+            color: var(--sb-text-muted);
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* Contact Items */
+        .contact-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 0.9rem;
+            color: var(--sb-text-muted);
+        }
+
+        .contact-item svg {
+            width: 1.1rem;
+            height: 1.1rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .contact-item a {
+            color: inherit;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .contact-item a:hover {
+            color: #ffffff;
+            text-decoration: underline;
+        }
+
+        /* Skills Pill Tags */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-pill {
+            background-color: #1e293b;
+            color: var(--sb-text-muted);
+            padding: 0.4rem 0.8rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-pill:hover {
+            background-color: var(--primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* Education Layout */
+        .education-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .education-card {
+            border-left: 2px solid var(--primary);
+            padding-left: 0.85rem;
+        }
+
+        .education-degree {
+            font-size: 0.925rem;
+            font-weight: 600;
+            color: #ffffff;
+            line-height: 1.3;
+            margin-bottom: 0.25rem;
+        }
+
+        .education-meta {
+            font-size: 0.825rem;
+            color: var(--sb-text-muted);
+            margin-bottom: 0.15rem;
+        }
+
+        .education-year {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* QR Code Block */
+        .qr-card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 1.25rem;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+
+        .qr-card:hover {
+            border-color: rgba(37, 99, 235, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .qr-code-placeholder {
+            width: 100px;
+            height: 100px;
+            background-color: #ffffff;
+            border-radius: 8px;
+            margin: 0 auto 0.75rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .qr-code-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+            background-color: #ffffff;
+        }
+
+        .qr-card:hover .qr-code-placeholder {
+            border-color: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .qr-caption {
+            font-size: 0.775rem;
+            font-weight: 500;
+            color: var(--sb-text-muted);
+            line-height: 1.4;
+        }
+
+        /* ==========================================================================
+           RIGHT COLUMN - MAIN CONTENT (Elegant clean card layout)
+           ========================================================================== */
+        .main-content {
+            width: 65%;
+            padding: 3.5rem 3rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .header-profile {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            border-bottom: 2px solid var(--bg-page);
+            padding-bottom: 1.75rem;
+        }
+
+        .header-profile h1 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        .header-profile h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .main-section h2 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            font-size: 1.35rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .main-section h2 svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            color: var(--primary);
+        }
+
+        /* Visual Timeline */
+        .timeline {
+            position: relative;
+            padding-left: 1.75rem;
+        }
+
+        /* Vertical Connector Line */
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 6px;
+            bottom: 6px;
+            width: 2px;
+            background-color: var(--bg-page);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.25rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Timeline Node Dot */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 6px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--bg-card);
+            border: 3px solid var(--primary);
+            box-shadow: 0 0 0 4px var(--bg-card);
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .timeline-item:hover::before {
+            background-color: var(--primary);
+            transform: scale(1.2);
+        }
+
+        .job-card {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .job-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-main);
+            line-height: 1.3;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary);
+            background-color: var(--primary-light);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+
+        .job-meta-row {
+            display: flex;
+            gap: 1.25rem;
+            align-items: center;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .job-meta {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .job-meta svg {
+            width: 0.95rem;
+            height: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* Premium bullet items */
+        .job-details {
+            list-style-type: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 0.25rem;
+        }
+
+        .job-details li {
+            font-size: 0.925rem;
+            color: var(--text-muted);
+            position: relative;
+            padding-left: 1.25rem;
+            line-height: 1.5;
+        }
+
+        .job-details li::before {
+            content: "→";
+            color: var(--primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            top: 0;
+            transition: var(--transition);
+        }
+
+        .timeline-item:hover .job-details li::before {
+            transform: translateX(2px);
+        }
+
+        /* ==========================================================================
+           RESPONSIVE BREAKPOINTS
+           ========================================================================== */
+        @media (max-width: 768px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+
+            .cv-wrapper {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 2.5rem 2rem;
+                gap: 2rem;
+            }
+
+            .main-content {
+                width: 100%;
+                padding: 2.5rem 2rem;
+            }
+
+            .header-profile h1 {
+                font-size: 2.25rem;
+            }
+        }
+
+        /* ==========================================================================
+           PRINT STYLESHEET (Stripped background, optimized for black & white print)
+           ========================================================================== */
+        @media print {
+            body {
+                background: none;
+                color: #000000;
+                padding: 0;
+                display: block;
+                min-height: auto;
+            }
+
+            .cv-wrapper {
+                box-shadow: none;
+                border: none;
+                display: flex;
+                flex-direction: row;
+                overflow: visible;
+                max-width: 100%;
+            }
+
+            /* Convert dark sidebar to clean white with print-friendly layout */
+            .sidebar {
+                width: 33%;
+                background-color: transparent !important;
+                color: #000000 !important;
+                border-right: 2px solid #e2e8f0;
+                padding: 1rem 1.5rem 1rem 0;
+                gap: 1.5rem;
+            }
+
+            .main-content {
+                width: 67%;
+                padding: 1rem 0 1rem 2rem;
+                gap: 1.5rem;
+            }
+
+            /* Adjust text colors for readability on paper */
+            .sidebar-section h2 {
+                color: #000000 !important;
+                border-bottom: 2px solid #000000;
+                padding-bottom: 0.25rem;
+            }
+
+            .sidebar-section h2 svg {
+                color: #000000 !important;
+            }
+
+            .about-text,
+            .contact-item,
+            .education-meta {
+                color: #334155 !important;
+            }
+
+            .education-degree {
+                color: #000000 !important;
+            }
+
+            .skill-pill {
+                background: none !important;
+                color: #000000 !important;
+                border: 1px solid #94a3b8 !important;
+                padding: 0.2rem 0.5rem;
+            }
+
+            .photo-avatar {
+                border-color: #000000 !important;
+                background-color: transparent !important;
+                color: #000000 !important;
+                box-shadow: none !important;
+            }
+
+            .qr-card {
+                background: none !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #000000 !important;
+            }
+
+            .qr-code-placeholder {
+                border-color: #cbd5e1 !important;
+                background: none !important;
+            }
+
+            .qr-code-placeholder svg {
+                color: #000000 !important;
+            }
+
+            .qr-caption {
+                color: #334155 !important;
+            }
+
+            /* Main section adjustments */
+            .header-profile h1 {
+                color: #000000 !important;
+            }
+
+            .header-profile h3 {
+                color: #000000 !important;
+            }
+
+            .main-section h2 {
+                color: #000000 !important;
+                border-bottom: 1px solid #cbd5e1;
+                padding-bottom: 0.25rem;
+            }
+
+            .main-section h2 svg {
+                color: #000000 !important;
+            }
+
+            .job-title {
+                color: #000000 !important;
+            }
+
+            .job-date {
+                color: #000000 !important;
+                background: none !important;
+                border: 1px solid #94a3b8 !important;
+                padding: 0.1rem 0.4rem;
+            }
+
+            .job-meta-row {
+                color: #475569 !important;
+            }
+
+            .job-details li {
+                color: #334155 !important;
+            }
+
+            .job-details li::before {
+                color: #000000 !important;
+            }
+
+            .timeline::before {
+                background-color: #e2e8f0 !important;
+            }
+
+            .timeline-item::before {
+                border-color: #000000 !important;
+                background-color: #ffffff !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cv-wrapper">
+        <!-- LEFT SIDEBAR -->
+        <aside class="sidebar">
+            <!-- Photo/Avatar Area -->
+            <div class="photo-container">
+                <div class="photo-avatar">
+                    <img src="Display Photo.jpg" alt="Teacher Oke Display Photo">
+                </div>
+            </div>
+
+            <!-- About Me Section -->
+            <section class="sidebar-section">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                        <circle cx="12" cy="7" r="4" />
+                    </svg>
+                    About Me
+                </h2>
+                <p class="about-text">
+                    Friendly and adaptable English Language Teacher with experience teaching kids, teens, and adults
+                    online and in classrooms. Skilled in pronunciation coaching, guided speaking practice, vocabulary
+                    development, and interactive learning. Creates supportive, engaging lessons using modern tools.
+                    TEFL-certified with a strong communication background.
+                </p>
+            </section>
+
+
+            <!-- Skills Section (Refined as clean Chips/Pills) -->
+            <section class="sidebar-section">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    Skills
+                </h2>
+                <div class="skills-container">
+                    <span class="skill-pill">Active Listening</span>
+                    <span class="skill-pill">Adaptability</span>
+                    <span class="skill-pill">Clear Communication</span>
+                    <span class="skill-pill">Interactive Delivery</span>
+                    <span class="skill-pill">Time Management</span>
+                </div>
+            </section>
+
+            <!-- Education Section -->
+            <section class="sidebar-section">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5" />
+                    </svg>
+                    Education
+                </h2>
+                <div class="education-list">
+                    <div class="education-card">
+                        <h4 class="education-degree">M.Sc. in Petroleum & Environmental Technology</h4>
+                        <p class="education-meta">Novena University</p>
+                        <p class="education-year">Class of 2024</p>
+                    </div>
+                    <div class="education-card">
+                        <h4 class="education-degree">B.Sc. in Geology</h4>
+                        <p class="education-meta">FUPRE</p>
+                        <p class="education-year">Class of 2018</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Classin QR Code Card -->
+            <div class="qr-card">
+                <div class="qr-code-placeholder">
+                    <img src="QR code.jpg" alt="ClassIn QR Code">
+                </div>
+                <p class="qr-caption">Scan to connect on ClassIn</p>
+            </div>
+        </aside>
+
+        <!-- RIGHT MAIN CONTENT -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header-profile">
+                <h1>TEACHER OKE</h1>
+                <h3>English Language Teacher</h3>
+            </header>
+
+            <!-- Work Experience Timeline Section -->
+            <section class="main-section">
+                <h2>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                    </svg>
+                    Experience Overview
+                </h2>
+
+                <div class="timeline">
+
+                    <!-- Job 1 -->
+                    <article class="timeline-item">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h4 class="job-title">Global Village ESL Teacher</h4>
+                                <span class="job-date">Feb 2026 – Present</span>
+                            </div>
+                            <div class="job-meta-row">
+                                <div class="job-meta">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                    <span>Remote</span>
+                                </div>
+                            </div>
+                            <ul class="job-details">
+                                <li>Deliver high-energy, interactive English lessons tailored to the learning paces of
+                                    international students.</li>
+                                <li>Utilize creative digital tools and multimedia resources to maximize student
+                                    engagement and speaking confidence.</li>
+                                <li>Assess language proficiency levels and provide constructive feedback to support
+                                    ongoing progress.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Job 2 -->
+                    <article class="timeline-item">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h4 class="job-title">Online English Teacher</h4>
+                                <span class="job-date">2024 – Feb 2026</span>
+                            </div>
+                            <div class="job-meta-row">
+                                <div class="job-meta">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                    <span>Freelance</span>
+                                </div>
+                            </div>
+                            <ul class="job-details">
+                                <li>Taught diverse students with tailored lessons for engaging learning experiences.
+                                </li>
+                                <li>Conducted assessments and provided feedback to enhance student progress.</li>
+                                <li>Utilized modern digital tools for interactive lesson delivery.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Job 3 -->
+                    <article class="timeline-item">
+                        <div class="job-card">
+                            <div class="job-header">
+                                <h4 class="job-title">English & Geography Teacher</h4>
+                                <span class="job-date">2022 – 2024</span>
+                            </div>
+                            <div class="job-meta-row">
+                                <div class="job-meta">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg>
+                                    <span>Helen Queensly School, Lagos</span>
+                                </div>
+                            </div>
+                            <ul class="job-details">
+                                <li>Developed and delivered English curriculum focused on communication and writing
+                                    skills.</li>
+                                <li>Led classroom activities that fostered active participation and engagement among
+                                    students.</li>
+                                <li>Monitored student progress and adapted teaching methods accordingly.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+
+</html>
